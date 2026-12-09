@@ -5,7 +5,7 @@ Bu not, mevcut `mobile_robot_project` checkout'undaki Üye 1 arayüzlerini ve te
 ## Üye 1 tarafından hazırlandı ve doğrulandı
 
 - Midterm diferansiyel sürüşlü robot modeli final Gazebo dünyasında açılıyor ve teleop ile hareket ediyor.
-- Final dünya kuzeyde iki oda, koridorun karşı tarafında yeni bir güney odası ve 1.8 m açıklıklar içeriyor. Turuncu engel ana geçişte, turkuaz engel robotun başlangıcına göre sağ-ön açık alanda `south_crate` yakınında. 9 Aralık 2026 tarihli Gazebo görüntüsü güncel world ve spawn konumunu doğrular; güncel engel yerleşiminde teleop manevrası henüz doğrulanmamıştır.
+- Final dünya kuzeyde iki oda, koridorun karşı tarafında yeni bir güney odası ve 1.8 m açıklıklar içeriyor. Turuncu engel ana geçişte, turkuaz engel robotun başlangıcına göre sağ-ön açık alanda `south_crate` yakınında. 9 Aralık 2026 tarihli Gazebo görüntüsü world ve spawn konumunu doğrular. 10 Aralık 2026 tarihli teleop testi sırasında Gazebo'da robotun konum değiştirdiği ve `/odom`'un yaklaşık `x=7.95 m`, `y=-0.42 m` bildirdiği gözlenmiştir. Bu sonuç otonom Nav2 engel aşımını doğrulamaz.
 - Robotun varsayılan başlangıcı koridorun gerisinde `x=-4.8, y=0.0`; `robot_x` ve `robot_y` launch argümanlarıyla değiştirilebilir. Güncel spawn noktası Gazebo'da görsel olarak doğrulanmıştır.
 - `robot_simulation/launch/final_simulation.launch.py` final dünyayı ve robot simülasyonunu başlatır. Mapping/navigation launch'ı kendi RViz'ini çalıştıracaksa `rviz:=false` ile simülasyonun RViz'i kapatılabilir; bu argüman yeniden build sonrası çalıştırıldı ve Gazebo açılırken RViz'in açılmadığı doğrulandı.
 - `/scan` — `sensor_msgs/msg/LaserScan`, scan frame `lidar_link`.
