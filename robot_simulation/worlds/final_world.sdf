@@ -1,10 +1,13 @@
+
 <?xml version="1.0"?>
 <sdf version="1.10">
   <world name="final_world">
+
     <physics name="default" type="ignored">
       <max_step_size>0.002</max_step_size>
       <real_time_factor>1.0</real_time_factor>
     </physics>
+
     <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
     <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
     <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
@@ -13,29 +16,38 @@
     <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
       <render_engine>ogre2</render_engine>
     </plugin>
+
     <light type="directional" name="sun">
       <pose>0 0 8 0 0 0</pose>
       <diffuse>0.8 0.8 0.8 1</diffuse>
       <direction>-0.5 0.1 -0.9</direction>
     </light>
+
+    <!-- FLOOR -->
     <model name="floor">
       <static>true</static>
       <pose>0 0 -0.1 0 0 0</pose>
       <link name="floor_link">
         <collision name="collision">
-          <geometry><box><size>16 11 0.2</size></box></geometry>
+          <geometry>
+            <box><size>16 11 0.2</size></box>
+          </geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>16 11 0.2</size></box></geometry>
+          <geometry>
+            <box><size>16 11 0.2</size></box>
+          </geometry>
           <material><diffuse>0.72 0.73 0.76 1</diffuse></material>
         </visual>
       </link>
     </model>
+
+    <!-- BUILDING AND WALLS -->
     <model name="building">
       <static>true</static>
-      <!-- Two north rooms and a south-side room open onto the corridor. -->
+
       <link name="north_wall">
-        <pose>0 3.5 0.5 0 0 0</pose>
+        <pose>0 4.5 0.5 0 0 0</pose>
         <collision name="collision">
           <geometry><box><size>12.2 0.2 1.0</size></box></geometry>
         </collision>
@@ -44,6 +56,7 @@
           <material><diffuse>0.42 0.52 0.64 1</diffuse></material>
         </visual>
       </link>
+
       <link name="south_wall">
         <pose>0 -3.5 0.5 0 0 0</pose>
         <collision name="collision">
@@ -54,36 +67,42 @@
           <material><diffuse>0.42 0.52 0.64 1</diffuse></material>
         </visual>
       </link>
+
       <link name="west_wall">
-        <pose>-6 0 0.5 0 0 0</pose>
+        <pose>-6 0.5 0.5 0 0 0</pose>
         <collision name="collision">
-          <geometry><box><size>0.2 6.8 1.0</size></box></geometry>
+          <geometry><box><size>0.2 8.0 1.0</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.2 6.8 1.0</size></box></geometry>
+          <geometry><box><size>0.2 8.0 1.0</size></box></geometry>
           <material><diffuse>0.42 0.52 0.64 1</diffuse></material>
         </visual>
       </link>
+
       <link name="east_wall">
-        <pose>6 0 0.5 0 0 0</pose>
+        <pose>6 0.5 0.5 0 0 0</pose>
         <collision name="collision">
-          <geometry><box><size>0.2 6.8 1.0</size></box></geometry>
+          <geometry><box><size>0.2 8.0 1.0</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.2 6.8 1.0</size></box></geometry>
+          <geometry><box><size>0.2 8.0 1.0</size></box></geometry>
           <material><diffuse>0.42 0.52 0.64 1</diffuse></material>
         </visual>
       </link>
+
+      <!-- CORRIDOR WALLS: wider openings -->
+
       <link name="corridor_wall_west">
-        <pose>-4.5 1.1 0.5 0 0 0</pose>
+        <pose>-4.8 1.1 0.5 0 0 0</pose>
         <collision name="collision">
-          <geometry><box><size>3.0 0.2 1.0</size></box></geometry>
+          <geometry><box><size>2.4 0.2 1.0</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>3.0 0.2 1.0</size></box></geometry>
+          <geometry><box><size>2.4 0.2 1.0</size></box></geometry>
           <material><diffuse>0.42 0.52 0.64 1</diffuse></material>
         </visual>
       </link>
+
       <link name="corridor_wall_middle">
         <pose>0 1.1 0.5 0 0 0</pose>
         <collision name="collision">
@@ -94,27 +113,31 @@
           <material><diffuse>0.42 0.52 0.64 1</diffuse></material>
         </visual>
       </link>
+
       <link name="corridor_wall_east">
-        <pose>4.5 1.1 0.5 0 0 0</pose>
+        <pose>4.8 1.1 0.5 0 0 0</pose>
         <collision name="collision">
-          <geometry><box><size>3.0 0.2 1.0</size></box></geometry>
+          <geometry><box><size>2.4 0.2 1.0</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>3.0 0.2 1.0</size></box></geometry>
+          <geometry><box><size>2.4 0.2 1.0</size></box></geometry>
           <material><diffuse>0.42 0.52 0.64 1</diffuse></material>
         </visual>
       </link>
+
       <link name="room_divider">
-        <pose>0 2.35 0.5 0 0 0</pose>
+        <pose>0 2.8 0.5 0 0 0</pose>
         <collision name="collision">
-          <geometry><box><size>0.2 2.3 1.0</size></box></geometry>
+          <geometry><box><size>0.2 3.2 1.0</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.2 2.3 1.0</size></box></geometry>
+          <geometry><box><size>0.2 3.2 1.0</size></box></geometry>
           <material><diffuse>0.42 0.52 0.64 1</diffuse></material>
         </visual>
       </link>
-      <!-- South-side room opposite the two north rooms; 1.8 m doorway. -->
+
+      <!-- SOUTH ROOM WALLS -->
+
       <link name="south_room_west_wall">
         <pose>1.3 -2.2 0.5 0 0 0</pose>
         <collision name="collision">
@@ -125,16 +148,18 @@
           <material><diffuse>0.42 0.52 0.64 1</diffuse></material>
         </visual>
       </link>
+
       <link name="south_room_north_wall_west">
-        <pose>2.15 -1.0 0.5 0 0 0</pose>
+        <pose>1.8 -1.0 0.5 0 0 0</pose>
         <collision name="collision">
-          <geometry><box><size>1.7 0.2 1.0</size></box></geometry>
+          <geometry><box><size>2.0 0.2 1.0</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>1.7 0.2 1.0</size></box></geometry>
+          <geometry><box><size>2.0 0.2 1.0</size></box></geometry>
           <material><diffuse>0.42 0.52 0.64 1</diffuse></material>
         </visual>
       </link>
+
       <link name="south_room_north_wall_east">
         <pose>5.4 -1.0 0.5 0 0 0</pose>
         <collision name="collision">
@@ -145,8 +170,11 @@
           <material><diffuse>0.42 0.52 0.64 1</diffuse></material>
         </visual>
       </link>
+
+      <!-- CRATES -->
+
       <link name="south_crate">
-        <pose>-3.8 -2.1 0.325 0 0 0</pose>
+        <pose>-0.5 -2.0 0.325 0 0 0</pose>
         <collision name="collision">
           <geometry><box><size>1.0 0.8 0.65</size></box></geometry>
         </collision>
@@ -155,8 +183,9 @@
           <material><diffuse>0.84 0.49 0.23 1</diffuse></material>
         </visual>
       </link>
+
       <link name="east_crate">
-        <pose>4.5 2.4 0.325 0 0 0</pose>
+        <pose>4.5 2.8 0.325 0 0 0</pose>
         <collision name="collision">
           <geometry><box><size>0.8 0.8 0.65</size></box></geometry>
         </collision>
@@ -165,10 +194,13 @@
           <material><diffuse>0.20 0.48 0.82 1</diffuse></material>
         </visual>
       </link>
+
     </model>
+
+    <!-- NORTH-WEST OBSTACLE -->
     <model name="north_west_rectangular_obstacle">
       <static>true</static>
-      <pose>-2.8 2.4 0 0 0 0</pose>
+      <pose>-3.0 3.0 0 0 0 0</pose>
       <link name="obstacle_link">
         <pose>0 0 0.4 0 0 0</pose>
         <collision name="collision">
@@ -180,9 +212,11 @@
         </visual>
       </link>
     </model>
+
+    <!-- CENTRAL OBSTACLE MOVED INTO NORTH-EAST ROOM -->
     <model name="central_obstacle_west">
       <static>true</static>
-      <pose>1.4 0.6 0 0 0 0</pose>
+      <pose>2.2 3.0 0 0 0 0</pose>
       <link name="obstacle_link">
         <pose>0 0 0.375 0 0 0</pose>
         <collision name="collision">
@@ -194,9 +228,11 @@
         </visual>
       </link>
     </model>
+
+    <!-- TURQUOISE OBSTACLE -->
     <model name="approach_obstacle_turquoise">
       <static>true</static>
-      <pose>-3.0 -1.1 0 0 0 0</pose>
+      <pose>-3.0 -1.5 0 0 0 0</pose>
       <link name="obstacle_link">
         <pose>0 0 0.35 0 0 0</pose>
         <collision name="collision">
@@ -208,9 +244,11 @@
         </visual>
       </link>
     </model>
+
+    <!-- SOUTH ROOM CYLINDER -->
     <model name="south_room_cylinder">
       <static>true</static>
-      <pose>2.15 -2.25 0 0 0 0</pose>
+      <pose>2.7 -2.2 0 0 0 0</pose>
       <link name="obstacle_link">
         <pose>0 0 0.4 0 0 0</pose>
         <collision name="collision">
@@ -222,9 +260,12 @@
         </visual>
       </link>
     </model>
+
+    <!-- SOUTH ROOM L-SHAPED OBSTACLE -->
     <model name="south_room_l_obstacle">
       <static>true</static>
-      <pose>4.85 -2.25 0 0 0 0</pose>
+      <pose>4.5 -2.2 0 0 0 0</pose>
+
       <link name="long_leg">
         <pose>0 0 0.35 0 0 0</pose>
         <collision name="collision">
@@ -235,6 +276,7 @@
           <material><diffuse>0.72 0.18 0.48 1</diffuse></material>
         </visual>
       </link>
+
       <link name="short_leg">
         <pose>-0.325 0.25 0.35 0 0 0</pose>
         <collision name="collision">
@@ -246,5 +288,6 @@
         </visual>
       </link>
     </model>
+
   </world>
 </sdf>

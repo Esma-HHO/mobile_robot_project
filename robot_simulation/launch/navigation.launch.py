@@ -1,0 +1,95 @@
+
+from launch import LaunchDescription
+from launch.actions import IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import PathJoinSubstitution
+
+from launch_ros.actions import LifecycleNode, Node
+from launch_ros.substitutions import FindPackageShare
+
+
+def generate_launch_description():
+
+    simulation = FindPackageShare('robot_simulation')
+
+    # Gazebo ve robot
+    gazebo_launch = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            PathJoinSubstitution([
+                simulation,
+                'launch',
+                'final_simulation.launch.py'
+            ])
+        ),
+        launch_arguments={
+            'rviz': 'false'
+        }.items()
+    )
+
+    # Kayıtlı haritayı yükleyen Map Server
+    map_server = LifecycleNode(
+        package='nav2_map_server',
+        executable='map_server',
+        name='map_server',
+        namespace='',
+        output='screen',
+        parameters=[{
+            'use_sim_time': True,
+            'yaml_filename': PathJoinSubstitution([
+                simulation,
+                'maps',
+                'final_map.yaml'
+            ])
+        }]
+    )
+
+    # AMCL Localization
+    amcl_node = LifecycleNode(
+        package='nav2_amcl',
+        executable='amcl',
+        name='amcl',
+        namespace='',
+        output='screen',
+        parameters=[
+            PathJoinSubstitution([
+                simulation,
+                'config',
+                'amcl.yaml'
+            ])
+        ]
+    )
+
+    # Map Server ve AMCL yaşam döngüsü yönetimi
+    lifecycle_manager = Node(
+        package='nav2_lifecycle_manager',
+        executable='lifecycle_manager',
+        name='lifecycle_manager_localization',
+        output='screen',
+        parameters=[{
+            'use_sim_time': True,
+            'autostart': True,
+            'node_names': [
+                'map_server',
+                'amcl'
+            ]
+        }]
+    )
+
+    # RViz
+    rviz_node = Node(
+        package='rviz2',
+        executable='rviz2',
+        name='rviz2',
+        output='screen',
+        parameters=[{
+            'use_sim_time': True
+        }]
+    )
+
+    return LaunchDescription([
+        gazebo_launch,
+        map_server,
+        amcl_node,
+        lifecycle_manager,
+        rviz_node
+    ])

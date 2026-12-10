@@ -1,0 +1,36 @@
+[1mdiff --git a/robot_simulation/launch/robot_simulation.launch.py b/robot_simulation/launch/robot_simulation.launch.py[m
+[1mindex fb5f188..c6e213c 100644[m
+[1m--- a/robot_simulation/launch/robot_simulation.launch.py[m
+[1m+++ b/robot_simulation/launch/robot_simulation.launch.py[m
+[36m@@ -55,6 +55,7 @@[m [mdef generate_launch_description():[m
+     clock_bridge = Node([m
+         package='ros_gz_bridge',[m
+         executable='parameter_bridge',[m
+[32m+[m[32m        name='cloclk_bridge',[m
+         arguments=[[m
+             '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'[m
+         ],[m
+[36m@@ -64,6 +65,7 @@[m [mdef generate_launch_description():[m
+     cmd_vel_bridge = Node([m
+         package='ros_gz_bridge',[m
+         executable='parameter_bridge',[m
+[32m+[m[32m        name='cmd_vel_bridge',[m
+         arguments=[[m
+             '/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist'[m
+         ],[m
+[36m@@ -83,6 +85,7 @@[m [mdef generate_launch_description():[m
+     imu_bridge = Node([m
+         package='ros_gz_bridge',[m
+         executable='parameter_bridge',[m
+[32m+[m[32m        name='imu_bridge',[m
+         arguments=[[m
+             '/imu/data@sensor_msgs/msg/Imu[gz.msgs.IMU'[m
+         ],[m
+[36m@@ -92,6 +95,7 @@[m [mdef generate_launch_description():[m
+     camera_bridge = Node([m
+         package='ros_gz_bridge',[m
+         executable='parameter_bridge',[m
+[32m+[m[32m        name='camera_bridge',[m
+         arguments=[[m
+             '/camera/image_raw@sensor_msgs/msg/Image[gz.msgs.Image',[m
+             '/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo'[m
