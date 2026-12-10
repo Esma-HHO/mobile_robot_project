@@ -27,9 +27,16 @@ Sensor and frame settings were also configured for the robot: `/scan`, `odom`, `
 
 A dedicated `mapping.launch.py` file was created to launch Gazebo, SLAM Toolbox, and RViz2. The resulting map contained 239 × 160 cells with a resolution of 0.05 m and was saved as `final_map.pgm` and `final_map.yaml`.
 
-**Figure 1. Generated occupancy grid map.**
+**Figure 1. Start of mapping.**
 
-[Insert mapping screenshot]
+![Mapping aşamasında oluşturulan harita](../test_results/final_project/mapping_start.png)
+
+**Figure 1. Midway through mapping**
+![Mapping aşamasında oluşturulan harita](../test_results/final_project/mapping_midway.png)
+![Mapping aşamasında oluşturulan harita](../test_results/final_project/mapping_midway2.png)
+
+**Figure 1. End of mapping.**
+![Mapping aşamasında oluşturulan harita](../test_results/final_project/mapping_end.png)
 
 ## 3. Localization (AMCL)
 
@@ -57,7 +64,9 @@ A separate `navigation.launch.py` file was created to launch Gazebo, Map Server,
 
 **Figure 2. AMCL localization with LiDAR measurements and particle cloud.**
 
-[Insert localization screenshot]
+![AMCL ile konumlandırma ve parçacık bulutu](../test_results/final_project/localization_correct.png)
+![AMCL ile konumlandırma ve parçacık bulutu](../test_results/final_project/localization_zorrect2.png)
+
 
 ## 4. Wrong Initial Pose Experiment
 
@@ -67,11 +76,8 @@ Although the particles did not converge to the correct position in earlier attem
 
 **Figure 3. Wrong initial pose experiment.**
 
-[Insert wrong initial pose screenshot]
+![AMCL ile konumlandırma ve parçacık bulutu](../test_results/final_project/localization_wrong.png)
 
-**Figure 4. Particle distribution after recovery.**
-
-[Insert recovery screenshot]
 
 ## 5. Conclusion
 
