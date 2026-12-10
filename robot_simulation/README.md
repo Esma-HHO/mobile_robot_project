@@ -14,7 +14,7 @@ ros2 launch robot_simulation final_simulation.launch.py
 
 The launch file starts Gazebo, spawns the robot, and opens RViz. It accepts `world`, `world_name`, `rviz`, `robot_x`, and `robot_y` launch arguments. The default robot spawn is `x=-4.8`, `y=0.0`; for example, use `rviz:=false` when another launch file starts RViz.
 
-The final world contains a corridor, two rooms on the north side, and a room across the corridor on the south side. The rooms connect to the corridor through 1.8 m doorways. Differently sized and colored box obstacles, a cylinder, and an L-shaped obstacle are distributed through the rooms and corridor. A turquoise obstacle sits in the open corridor ahead and to the robot's right, near the south crate, to make the approach obstacle visible to LiDAR and costmap checks.
+The final world contains a corridor, two rooms on the north side, and a room across the corridor on the south side. The rooms connect to the corridor through 1.8 m doorways. Differently sized and colored box obstacles, a cylinder, and an L-shaped obstacle are distributed through the rooms and corridor. The turquoise obstacle remains in the open corridor ahead and to the robot's right. The south crate is placed farther east in the lower open corridor at `(-0.5, -1.9)`. The east crate is at `(4.5, 2.8)` in the extended north-east room. The north wall, side walls, and room divider were extended to preserve at least 1 m of clearance around the east crate; the 1.8 m room doorways remain unchanged.
 
 ## ROS interfaces
 
