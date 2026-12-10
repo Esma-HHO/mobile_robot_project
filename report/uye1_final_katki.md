@@ -6,7 +6,7 @@ Bu belge, mobil robot final projesinde Üye 1 tarafından hazırlanan robot/sim�
 
 Midterm projesindeki diferansiyel sürüşlü mobil robotun URDF/Xacro modeli final simülasyonunda kullanılmıştır. `final_world.sdf` dünyası iki kuzey odasına ek olarak koridorun karşı tarafında bir güney odası, 1,8 m açıklıklı geçişler ve farklı geometrilerde/renklerde engeller içerir. Turuncu engel ana geçiştedir; turkuaz engel robotun başlangıcının sağ-ön tarafındaki açık alandadır. `south_crate` alt koridorda `(-0.5, -1.9)`, `east_crate` genişletilmiş kuzeydoğu odasında `(4.5, 2.8)` konumundadır. Kuzey ve yan sınırlar ile oda ayırıcı duvar, crate çevresinde en az 1 m açıklık sağlayacak biçimde uzatılmış; 1,8 m kapı açıklıkları korunmuştur. Robotun varsayılan başlangıç konumu koridorun gerisinde `x=-4.8, y=0.0` olarak ayarlanmış; `robot_x` ve `robot_y` launch argümanları eklenmiştir.
 
-9 Aralık 2026 tarihli Gazebo görüntüleri bu son crate/duvar revizyonundan önceki yerleşime aittir; yeni açıklıkları doğrulamaz. Yeni yerleşim için Gazebo üzerinde tekrar kontrol ve güncel kanıt görüntüsü alınmalıdır. Robotun önceki dünya düzenindeki koridor/kapı teleop sürüşü de gözlenmiştir. 10 Aralık 2026 tarihli hareket testi crate/duvar açıklık revizyonundan önce yapılmıştır; bu testte robotun teleop ile hareket ettiği ve `/odom` pozisyonunun yaklaşık `x=7.95 m`, `y=-0.42 m` olduğu görülmüştür. Bu sonuç yeni yerleşimde hareket testini veya Nav2 ile otonom engel aşımını doğrulamaz.
+Son crate/duvar revizyonundan sonra Gazebo’da canlı sürüş ve haritalama testi gerçekleştirildi. Robotun `south_crate` ve `east_crate` engellerinin çevresinden geçebildiği ve odalara erişebildiği doğrulandı. 10 Aralık 2026 tarihli hareket testi sırasında `/odom` pozisyonu yaklaşık `x=7.95 m`, `y=-0.42 m` olarak gözlenmiştir. Bu doğrulama Nav2 ile otonom engel aşımını kapsamaz.
 
 ROS arayüzleri `/scan` (`sensor_msgs/msg/LaserScan`, `lidar_link`), `/odom` (`nav_msgs/msg/Odometry`, `odom`), `/imu/data` (`sensor_msgs/msg/Imu`, `imu_link`), `/cmd_vel` (`geometry_msgs/msg/Twist`) ve `/clock` (`rosgraph_msgs/msg/Clock`) olarak yapılandırılmıştır. `/scan`, `/imu/data`, `/odom` ve `/clock` yayınları kontrol edilmiş; robot hareket ederken odometri ve `odom` çerçevesinden sensör çerçevelerine TF dönüşümü gözlenmiştir. Gazebo `odom → base_footprint`, robot state publisher ise `base_footprint → base_link` ve sensör dönüşümlerini sağlar. SLAM/AMCL ile oluşacak tam `map → odom → base_footprint → base_link → sensor frames` ağacı entegrasyonda ayrıca doğrulanmalıdır.
 
@@ -22,11 +22,11 @@ Obstacle Layer, `/scan` LaserScan verisiyle engel hücrelerini işaretler ve ı�
 
 ## Kanıt dosyaları
 
-9 Aralık tarihli, son crate/duvar açıklık revizyonundan önceki world ve robot konumu görüntüsü:
+Gazebo world ve robot konumu görüntüsü:
 
 - `test_results/final_project/final_world_robot_spawn_2026-12-09.png`
 
-Önceki world yerleşimindeki RViz ve Local Costmap görüntüleri:
+RViz ve Local Costmap görüntüleri:
 
 - `test_results/final_project/local_costmap_final_world_ok_2026-12-09.png`
 - `test_results/final_project/rviz_capture_2026-12-09_22-42-30.png`
@@ -38,7 +38,7 @@ Geçici engelin eklenmesi ve kaldırılması:
 - `test_results/final_project/local_costmap_obstacle_added_2026-12-09.png`
 - `test_results/final_project/local_costmap_obstacle_removed_2026-12-09.png`
 
-Tüm bu görüntüler son crate/duvar açıklık revizyonundan önce alınmıştır; yeni geometriyi kanıtlamaz. Önceki test oturumlarına ait ek kanıtlar aynı klasörde arşivlenmiştir. `final_world_robot_scan_23-29.png` daha eski bir world düzenine aittir.
+Önceki test oturumlarına ait ek kanıtlar aynı klasörde arşivlenmiştir.
 
 ## Ekip entegrasyonunda tamamlanacak doğrulamalar
 

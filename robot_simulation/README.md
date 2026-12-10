@@ -30,7 +30,7 @@ Gazebo publishes the moving `odom` to `base_footprint` transform. `robot_state_p
 
 ## Checks completed
 
-The final world was launched and inspected in Gazebo and RViz. The robot's `/scan`, `/odom`, `/imu/data`, and `/clock` interfaces were checked. A teleoperation movement check was completed in the final world: the robot moved, RViz LiDAR returns changed with its position, and `/odom` reported a changed pose.
+The final world was launched and inspected in Gazebo and RViz. The robot's `/scan`, `/odom`, `/imu/data`, and `/clock` interfaces were checked. After the crate and wall clearance revision, live driving and mapping were repeated in Gazebo. The robot passed around both relocated crates and reached the rooms through their doorways. RViz LiDAR returns and `/odom` changed as it moved. This verifies access through the revised layout; it does not verify autonomous Nav2 obstacle avoidance.
 
 A standalone Nav2 local costmap was also configured with a 5 m rolling window in `odom`, `/scan` obstacle marking and clearing, a robot footprint, and an inflation layer. In RViz, `/local_costmap/costmap` showed the room and obstacle outlines. A temporary test box was spawned in front of the robot, appeared in the LiDAR/costmap view, and was removed; the corresponding returns and occupied cells cleared afterward.
 

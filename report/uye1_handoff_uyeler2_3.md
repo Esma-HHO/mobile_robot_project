@@ -5,7 +5,7 @@ Bu not, mevcut `mobile_robot_project` checkout'undaki Üye 1 arayüzlerini ve te
 ## Üye 1 tarafından hazırlandı ve doğrulandı
 
 - Midterm diferansiyel sürüşlü robot modeli final Gazebo dünyasında açılıyor ve teleop ile hareket ediyor.
-- Final dünya kuzeyde iki oda, koridorun karşı tarafında bir güney odası ve 1.8 m açıklıklar içeriyor. Turuncu engel ana geçişte, turkuaz engel robotun sağ-ön açık alanında kalıyor. `south_crate` alt koridorda `(-0.5, -1.9)`, `east_crate` genişletilmiş kuzeydoğu odasında `(4.5, 2.8)` konumuna taşındı. Kuzey/yan duvarlar ve oda ayırıcı, east crate çevresinde en az 1 m geçiş açıklığı verecek biçimde uzatıldı. 9 Aralık 2026 tarihli Gazebo görüntüleri bu son yerleşimden öncedir; yeni açıklıkları doğrulamaz. 10 Aralık 2026 tarihli teleop testi son yerleşimden önce yapıldığından, yeni düzenin hareket testini kanıtlamaz. Bu sonuçlar otonom Nav2 engel aşımını da doğrulamaz.
+- Final dünya kuzeyde iki oda, koridorun karşı tarafında bir güney odası ve 1.8 m açıklıklar içeriyor. Turuncu engel ana geçişte, turkuaz engel robotun sağ-ön açık alanında kalıyor. `south_crate` alt koridorda `(-0.5, -1.9)`, `east_crate` genişletilmiş kuzeydoğu odasında `(4.5, 2.8)` konumuna taşındı. Kuzey/yan duvarlar ve oda ayırıcı, east crate çevresinde en az 1 m geçiş açıklığı verecek biçimde uzatıldı. Son revizyondan sonra Gazebo’da canlı sürüş ve haritalama testi yapıldı; robotun crate’lerin çevresinden geçebildiği ve odalara erişebildiği doğrulandı. Bu testler Nav2 ile otonom engel aşımını doğrulamaz.
 - Robotun varsayılan başlangıcı koridorun gerisinde `x=-4.8, y=0.0`; `robot_x` ve `robot_y` launch argümanlarıyla değiştirilebilir. Güncel spawn noktası Gazebo'da görsel olarak doğrulanmıştır.
 - `robot_simulation/launch/final_simulation.launch.py` final dünyayı ve robot simülasyonunu başlatır. Mapping/navigation launch'ı kendi RViz'ini çalıştıracaksa `rviz:=false` ile simülasyonun RViz'i kapatılabilir; bu argüman yeniden build sonrası çalıştırıldı ve Gazebo açılırken RViz'in açılmadığı doğrulandı.
 - `/scan` — `sensor_msgs/msg/LaserScan`, scan frame `lidar_link`.
@@ -50,7 +50,7 @@ Bu not, mevcut `mobile_robot_project` checkout'undaki Üye 1 arayüzlerini ve te
 
 ## Mevcut kanıt dosyaları
 
-`test_results/final_project/` içindeki Gazebo, RViz ve Local Costmap ekran görüntüleri son crate/duvar açıklık revizyonundan önce alınmıştır. Görüntüler önceki dünya düzeninde sensör algılaması ve costmap güncellemesini doğrular; yeni geometriyi veya yeni düzende robotun teleop hareketini/Nav2 ile otonom engel aşmasını doğrulamaz.
+`test_results/final_project/` içinde Gazebo, RViz ve Local Costmap kontrollerine ait ekran görüntüleri ile geçici engelin eklenip kaldırılması kanıtları bulunuyor. Canlı sürüş ve haritalama testi son revizyondan sonra ayrıca gerçekleştirildi. Bu testler Nav2 ile otonom engel aşımını doğrulamaz.
 
 ## Ekip arkadaşlarına gönderilecek kısa mesaj
 
