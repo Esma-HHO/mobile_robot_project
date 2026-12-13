@@ -9,7 +9,7 @@ from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 # (isim, x, y, yaw) -> map cercevesinde. map(0,0) = robotun spawn noktasi.
 GOALS = [
     ('G1 - Kuzeybati oda', 0.3, 3.0, math.pi / 2),
-    ('G2 - Kuzeydogu oda', 8.2, 2.0, 0.0),
+    ('G2 - Kuzeydogu oda', 7.2, 1.6, math.pi / 2),  # engellere 1.14 m: yerinde donus guvenli
     ('G3 - Koridor dogu ucu', 9.0, 0.0, math.pi),
     ('G4 - Baslangic noktasi', 0.0, 0.0, 0.0),
 ]
