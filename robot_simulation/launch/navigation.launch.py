@@ -1,6 +1,6 @@
 
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import IncludeLaunchDescription, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import PathJoinSubstitution
 
@@ -11,6 +11,15 @@ from launch_ros.substitutions import FindPackageShare
 def generate_launch_description():
 
     simulation = FindPackageShare('robot_simulation')
+
+
+    # --- Üye 3: Nav2 paketleri ve parametre dosyası ---
+    nav2_bringup = FindPackageShare('nav2_bringup')
+    nav2_params = PathJoinSubstitution([
+        simulation,
+        'config',
+        'nav2_params.yaml'
+    ])
 
     # Gazebo ve robot
     gazebo_launch = IncludeLaunchDescription(
@@ -74,6 +83,33 @@ def generate_launch_description():
             ]
         }]
     )
+    
+    # --- Üye 3: Nav2 navigasyon yığını ---
+    # planner_server (NavFn), controller_server (DWB), bt_navigator,
+    # behavior_server, smoother, velocity_smoother, collision_monitor ...
+    # Lokalizasyon yukarıda ayrıca çalıştığı için navigation_launch.py kullanılıyor
+    # (bringup_launch.py ikinci bir AMCL ve map_server açardı).
+    # Robot spawn ve TF ağacı hazır olsun diye 8 sn gecikmeli başlatılıyor.
+    navigation = TimerAction(
+        period=8.0,
+        actions=[
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(
+                    PathJoinSubstitution([
+                        nav2_bringup,
+                        'launch',
+                        'navigation_launch.py'
+                    ])
+                ),
+                launch_arguments={
+                    'use_sim_time': 'true',
+                    'params_file': nav2_params,
+                    'autostart': 'true',
+                    'use_composition': 'False',
+                }.items()
+            )
+        ]
+    )
 
     # RViz
     rviz_node = Node(
@@ -91,5 +127,6 @@ def generate_launch_description():
         map_server,
         amcl_node,
         lifecycle_manager,
+        navigation,
         rviz_node
     ])
