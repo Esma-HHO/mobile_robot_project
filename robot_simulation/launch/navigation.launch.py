@@ -107,9 +107,36 @@ def generate_launch_description():
                     'autostart': 'true',
                     'use_composition': 'False',
                 }.items()
+            ),
+            # Lyrical'daki navigation_launch.py kendi lifecycle manager'ını
+            # başlatmıyor. Nav2 node'larını configure/activate etmek için
+            # Üye 2'nin localization için yaptığı gibi ayrı bir manager ekliyoruz.
+            Node(
+                package='nav2_lifecycle_manager',
+                executable='lifecycle_manager',
+                name='lifecycle_manager_navigation',
+                output='screen',
+                parameters=[{
+                    'use_sim_time': True,
+                    'autostart': True,
+                    'node_names': [
+                        'controller_server',
+                        'smoother_server',
+                        'planner_server',
+                        'route_server',
+                        'behavior_server',
+                        'velocity_smoother',
+                        'collision_monitor',
+                        'bt_navigator',
+                        'waypoint_follower',
+                        'docking_server',
+                        'following_server'
+                    ]
+                }]
             )
         ]
     )
+    
 
     # RViz
     rviz_node = Node(
