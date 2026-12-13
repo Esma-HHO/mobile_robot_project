@@ -417,3 +417,7 @@ local_costmap:
         plugin: "nav2_costmap_2d::InflationLayer"
         inflation_radius: 0.60
         cost_scaling_factor: 4.0
+
+following_server:
+  ros__parameters:
+    enable_stamped_cmd_vel: false
