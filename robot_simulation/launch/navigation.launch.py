@@ -144,6 +144,12 @@ def generate_launch_description():
         executable='rviz2',
         name='rviz2',
         output='screen',
+        # global/local plan ve costmap'leri gösteren RViz yapılandırması
+        arguments=['-d', PathJoinSubstitution([
+            simulation,
+            'rviz',
+            'navigation.rviz'
+        ])],
         parameters=[{
             'use_sim_time': True
         }]
