@@ -265,7 +265,10 @@ collision_monitor:
     FootprintApproach:
       type: "polygon"
       action_type: "approach"
-      footprint_topic: "local_costmap/published_footprint"
+      # Robot footprint'i (Üye 1) + 0.02 m padding. Dinamik abonelik yerine
+      # sabit poligon: Lyrical'da yeniden configure sırasında 'points'
+      # parametresi okunamadığı için collision_monitor açılamıyordu.
+      points: "[[0.47, 0.36], [0.47, -0.36], [-0.42, -0.36], [-0.42, 0.36]]"
       time_before_collision: 1.2
       simulation_time_step: 0.1
       min_points: 6
