@@ -7,8 +7,10 @@ Panels:
         - /Global Options1
         - /TF1/Frames1
         - /TF1/Tree1
+        - /Global Planner1
+        - /Controller1/Local Costmap1
         - /MarkerArray2/Topic1
-      Splitter Ratio: 0.5833333134651184
+      Splitter Ratio: 0.6737967729568481
     Tree Height: 140
   - Class: rviz_common/Selection
     Name: Selection
@@ -315,39 +317,16 @@ Visualization Manager:
             Value: global_costmap/costmap_updates
           Use Timestamp: false
           Value: true
-        - Alpha: 0.30000001192092896
-          Binary representation: false
-          Binary threshold: 100
-          Class: rviz_default_plugins/Map
-          Color Scheme: costmap
-          Draw Behind: false
-          Enabled: true
-          Name: Downsampled Costmap
-          Topic:
-            Depth: 1
-            Durability Policy: Transient Local
-            Filter size: 10
-            History Policy: Keep Last
-            Reliability Policy: Reliable
-            Value: downsampled_costmap
-          Update Topic:
-            Depth: 5
-            Durability Policy: Volatile
-            History Policy: Keep Last
-            Reliability Policy: Reliable
-            Value: downsampled_costmap_updates
-          Use Timestamp: false
-          Value: true
         - Alpha: 1
           Buffer Length: 1
           Class: rviz_default_plugins/Path
-          Color: 255; 0; 0
+          Color: 255; 255; 0
           Enabled: true
           Head Diameter: 0.019999999552965164
           Head Length: 0.019999999552965164
           Length: 0.30000001192092896
-          Line Style: Lines
-          Line Width: 0.029999999329447746
+          Line Style: Billboards
+          Line Width: 0.05999999865889549
           Name: Path
           Offset:
             X: 0
@@ -443,13 +422,13 @@ Visualization Manager:
         - Alpha: 1
           Buffer Length: 1
           Class: rviz_default_plugins/Path
-          Color: 0; 12; 255
+          Color: 0; 255; 0
           Enabled: true
           Head Diameter: 0.30000001192092896
           Head Length: 0.20000000298023224
           Length: 0.30000001192092896
-          Line Style: Lines
-          Line Width: 0.029999999329447746
+          Line Style: Billboards
+          Line Width: 0.07999999821186066
           Name: Local Plan
           Offset:
             X: 0
@@ -466,7 +445,7 @@ Visualization Manager:
             Filter size: 10
             History Policy: Keep Last
             Reliability Policy: Reliable
-            Value: transformed_global_plan
+            Value: /local_plan
           Value: true
         - Class: rviz_default_plugins/MarkerArray
           Enabled: false
@@ -681,5 +660,5 @@ Window Geometry:
   Views:
     collapsed: false
   Width: 1610
-  X: 216
-  Y: 71
+  X: 484
+  Y: 125
