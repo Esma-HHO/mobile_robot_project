@@ -79,7 +79,7 @@ The experiment was repeated several times. The recordings are in the Google Driv
 
 - Immediately after the wrong pose was set, the LiDAR scan no longer matched the map walls and the particles were concentrated at the wrong location (Figure 5).
 - In the first attempts, with the AMCL default values `recovery_alpha_slow = recovery_alpha_fast = 0.0`, the estimate **did not converge** to the true pose: the particles stayed around the wrong pose or drifted to another wrong position.
-- After setting `recovery_alpha_slow = 0.001` and `recovery_alpha_fast = 0.1`, the estimate **converged to the robot's actual pose** in the final attempt after the robot had been driven for [fill in from the video: approx. distance / time]. Convergence was not immediate.
+- After setting `recovery_alpha_slow = 0.001` and `recovery_alpha_fast = 0.1`, the estimate **converged to the robot's actual pose** in the final attempt after the robot had been driven for 2 minutes. Convergence was not immediate.
 
 ### 4.3 Why it converges: recovery mechanism
 
