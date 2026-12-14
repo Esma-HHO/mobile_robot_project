@@ -1,186 +1,169 @@
 # Mobile Robot Project
 
-A differential-drive mobile robot simulation developed using **ROS 2 Lyrical, Gazebo Jetty, and RViz 2**.
+A three-member ROS 2 mobile robotics project using **ROS 2 Lyrical, Gazebo Jetty, and RViz 2**. The final system uses the midterm differential-drive robot to map a multi-room Gazebo environment, localize on the saved map, and navigate to sequential goals while avoiding a newly spawned obstacle.
 
-The project includes a custom URDF/Xacro robot model, four integrated sensors (Camera, IMU, Contact Sensor, and LiDAR), and a LiDAR-based reactive obstacle avoidance algorithm.
+## System Overview
 
-Gazebo is used for robot simulation, while ROS 2 and RViz 2 are used for sensor communication and visualization.
+```mermaid
+flowchart TB
+    G[Gazebo: robot and final_world.sdf]
+    S[LiDAR, IMU, camera, contact sensors]
+    O[DiffDrive odometry and TF]
+    M[SLAM Toolbox: mapping mode]
+    A[Map Server and AMCL]
+    C[Global and local costmaps]
+    P[NavFn global planner]
+    D[DWB controller]
+    V[Velocity smoother and collision monitor]
+    R[RViz 2 and goal sender]
 
-## 1. Requirements
+    G --> S
+    G --> O
+    S -->|/scan, /imu/data| M
+    O -->|/odom, odom to base_footprint TF| M
+    M -->|/map and map to odom TF| A
+    S -->|/scan| A
+    O -->|TF| A
+    A -->|/map and TF| C
+    S -->|/scan| C
+    C --> P
+    P -->|/plan| D
+    D -->|/local_plan, /cmd_vel_nav| V
+    V -->|/cmd_vel| G
+    R -->|/navigate_to_pose| D
+    R -->|RViz displays| C
+```
 
-The project was developed and tested on Ubuntu 26.04 using:
+The TF chain is `map → odom → base_footprint → base_link → sensor frames`. The captured tree is available at [`test_results/final_project/tf_tree.png`](test_results/final_project/tf_tree.png). During localization and navigation, AMCL publishes `map → odom`; Gazebo DiffDrive publishes `odom → base_footprint`; `robot_state_publisher` publishes the robot and sensor transforms.
 
-- ROS 2 Lyrical
-- Gazebo Jetty
-- `ros_gz_sim`, `ros_gz_bridge`, `ros_gz_interfaces`
-- `robot_state_publisher`, `xacro`, `rviz2`
-- Python 3
-- `colcon`, `rosdep`
+## Packages and Project Structure
 
-ROS 2, Gazebo, and the ROS–Gazebo integration packages must be installed before building the project.
+The repository contains three ROS 2 packages:
 
-## 2. Project Structure
-
-The repository contains three ROS 2 packages and a test results directory.
+- `robot_description`: robot body, wheel assemblies, and sensor Xacro files.
+- `robot_simulation`: Gazebo worlds, bridges, mapping/navigation launch files, parameter files, map, and RViz configurations.
+- `robot_behavior`: LiDAR reactive behavior from the midterm and the final-project sequential goal sender.
 
 ```text
-mobile_robot_project/
-├── robot_description/
-│   ├── urdf/
-│   │   ├── robot.urdf.xacro
-│   │   ├── camera.xacro
-│   │   ├── imu.xacro
-│   │   ├── contact_sensor.xacro
-│   │   └── lidar.xacro
-│   ├── CMakeLists.txt
-│   └── package.xml
-│
-├── robot_simulation/
-│   ├── launch/
-│   │   └── robot_simulation.launch.py
-│   ├── config/
-│   │   ├── contact_bridge.yaml
-│   │   └── mobile_robot.rviz
-│   ├── worlds/
-│   │   ├── imu_world.sdf
-│   │   ├── test_world.world
-│   │   └── obstacle_world.sdf
-│   ├── CMakeLists.txt
-│   └── package.xml
-│
-├── robot_behavior/
-│   ├── robot_behavior/
-│   │   ├── __init__.py
-│   │   └── obstacle_avoidance.py
-│   ├── resource/
-│   ├── setup.py
-│   ├── setup.cfg
-│   └── package.xml
-│
-├── test_results/
-│   ├── camera/
-│   ├── contact/
-│   ├── lidar/
-│   ├── obstacle_world/
-│   └── imu_and_motion_tests.md
-│
-└── README.md
+robot_description/urdf/       Robot and sensor descriptions
+robot_simulation/
+  launch/                     Simulation, mapping, and navigation launch files
+  config/                     SLAM, AMCL, local costmap, and Nav2 parameters
+  maps/                       final_map.pgm and final_map.yaml
+  rviz/                       Navigation RViz configuration
+  worlds/                     Final world and temporary obstacle model
+robot_behavior/robot_behavior/ Goal sender and reactive obstacle behavior
+report/                       Member reports and integration handoff
+test_results/final_project/   Mapping, localization, TF, and navigation evidence
 ```
 
-- **robot_description:** Robot model and sensor descriptions.
-- **robot_simulation:** Gazebo worlds, launch files, RViz configuration, and sensor bridges.
-- **robot_behavior:** LiDAR-based obstacle avoidance algorithm.
-- **test_results:** Sensor measurements, screenshots, and test reports.
+## Requirements and Installation
 
-## 3. Installation and Build
-
-### Clone the Repository
+The project was developed for Ubuntu 26.04 with ROS 2 Lyrical and Gazebo Jetty. The ROS packages declared in the package manifests include Gazebo/ROS bridges, `slam_toolbox`, Nav2 bringup and its planners, AMCL, Map Server, lifecycle manager, RViz plugins, and `nav2_simple_commander`.
 
 ```bash
+sudo apt update
+sudo apt install python3-rosdep
+sudo rosdep init   # Run once if rosdep has not been initialized
+rosdep update
+
 git clone https://github.com/Esma-HHO/mobile_robot_project.git
 cd mobile_robot_project
-```
-
-### Install Dependencies and Build
-
-Run the following commands from the repository root:
-
-```bash
 source /opt/ros/lyrical/setup.bash
-
 rosdep install --from-paths . --ignore-src -r -y
-
 colcon build --symlink-install
-
 source install/setup.bash
 ```
 
-**Note:** ROS 2 and Gazebo must already be installed, and `rosdep` must be initialized before running these commands.
-
-## 4. Running the Project
-
-### Start the Simulation
-
-From the repository root, run:
-
-```bash
-ros2 launch robot_simulation robot_simulation.launch.py
-```
-
-This command launches Gazebo, spawns the robot, starts the sensor bridges, and opens RViz 2.
-
-The default simulation environment is `obstacle_world.sdf`.
-
-### Start Obstacle Avoidance
-
-Keep the simulation running and open a second terminal.
-
-Navigate to the repository root and execute:
+Open a new terminal and source both environments in each terminal:
 
 ```bash
 source /opt/ros/lyrical/setup.bash
 source install/setup.bash
-
-ros2 run robot_behavior obstacle_avoidance
 ```
 
-The robot uses LiDAR and odometry data to detect obstacles, select a turning direction, and continue moving when the path is clear.
+## Running the Project
 
+### Mapping
 
-## 5. Sensors and ROS 2 Topics
+Launch Gazebo with the final world, SLAM Toolbox, and RViz:
 
-The robot includes four sensor types integrated into the Gazebo simulation.
+```bash
+ros2 launch robot_simulation mapping.launch.py
+```
 
-| Sensor | ROS 2 Topic | Description |
+Drive the robot through the rooms and corridor. Save the completed map as `robot_simulation/maps/final_map.pgm` and `final_map.yaml` with the Nav2 map saver when creating a new map.
+
+### Localization and Navigation
+
+Launch Gazebo, the saved map, AMCL, Nav2, and the navigation RViz configuration:
+
+```bash
+ros2 launch robot_simulation navigation.launch.py
+```
+
+To send four sequential goals from a second sourced terminal:
+
+```bash
+ros2 run robot_behavior goal_sender --ros-args -p use_sim_time:=true
+```
+
+A single goal can also be sent with RViz's **Nav2 Goal** tool. The launch file initializes AMCL at the configured start pose. Use `ros2 launch robot_simulation final_simulation.launch.py rviz:=false` when starting the simulation separately from a mapping or navigation launch that starts its own RViz.
+
+### New-Obstacle Test
+
+With `navigation.launch.py` running, spawn the obstacle that is not part of the saved map:
+
+```bash
+ros2 run ros_gz_sim create \
+  -world final_world \
+  -file "$(ros2 pkg prefix robot_simulation)/share/robot_simulation/worlds/final_test_obstacle.sdf" \
+  -name new_obstacle -x -1.8 -y 0.0 -z 0.0
+```
+
+Then send the east-corridor goal used in the recorded test:
+
+```bash
+ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
+  "{pose: {header: {frame_id: map}, pose: {position: {x: 9.0, y: 0.0}, orientation: {w: 1.0}}}}"
+```
+
+The test recording and RViz evidence are in [`test_results/final_project/navigation/`](test_results/final_project/navigation/).
+
+## ROS Interfaces
+
+| Topic | Message type | Purpose / frame |
 |---|---|---|
-| Camera | `/camera/image_raw` | Front-mounted RGB camera, 640 × 480, 30 Hz |
-| IMU | `/imu/data` | Orientation, angular velocity, and acceleration |
-| Contact Sensor | `/contact` | Front bumper collision detection |
-| LiDAR | `/scan` | 360° obstacle detection |
+| `/scan` | `sensor_msgs/msg/LaserScan` | 360° LiDAR; `lidar_link` |
+| `/odom` | `nav_msgs/msg/Odometry` | Odometry; `odom` to `base_footprint` |
+| `/cmd_vel` | `geometry_msgs/msg/Twist` | Velocity command consumed by Gazebo DiffDrive |
+| `/imu/data` | `sensor_msgs/msg/Imu` | IMU measurements; `imu_link` |
+| `/camera/image_raw` | `sensor_msgs/msg/Image` | Camera image |
+| `/contact` | `ros_gz_interfaces/msg/Contacts` | Front bumper contact sensor |
+| `/clock` | `rosgraph_msgs/msg/Clock` | Gazebo simulation clock |
+| `/map` | `nav_msgs/msg/OccupancyGrid` | SLAM output / saved map served to AMCL and costmaps |
+| `/navigate_to_pose` | `nav2_msgs/action/NavigateToPose` | Nav2 goal action |
 
-Sensor data is transferred from Gazebo to ROS 2 using the configured bridges.
+All simulation-time nodes use `use_sim_time: true`. The Gazebo bridge uses unstamped `Twist`, so Nav2 velocity publishers are configured with `enable_stamped_cmd_vel: false`.
 
-Camera images and LiDAR measurements can be visualized in RViz 2.
+## Final World and Robot Configuration
 
-Robot movement commands are published through `/cmd_vel`, and odometry data is available through `/odom`.
+`robot_simulation/worlds/final_world.sdf` contains a corridor, two north-side rooms, a south-side room, 1.8 m doorways, and box, cylinder, and L-shaped obstacles. The robot starts at `x=-4.8, y=0.0`; the launch file accepts `robot_x` and `robot_y` overrides. In the merged final world, `south_crate` is at `(-0.5, -2.0)`, `east_crate` at `(4.5, 2.8)`, and the turquoise corridor obstacle at `(-3.0, -1.5)`.
 
-## 6. Simulation and Test Results
+Selected navigation parameters are documented in [`report/uye3_planning_navigation.md`](report/uye3_planning_navigation.md). In summary, NavFn is the global planner and DWB is the local controller. The robot footprint is `[[0.45, 0.34], [0.45, -0.34], [-0.40, -0.34], [-0.40, 0.34]]` with 0.02 m padding. Linear and angular limits are 0.50 m/s and 1.00 rad/s in Gazebo; Nav2 DWB uses 0.40 m/s and 0.80 rad/s. Global and local costmaps share the footprint, 0.05 m resolution, LiDAR obstacle marking/clearing, and 0.60 m inflation radius. The global costmap uses `map`; the rolling 5 × 5 m local costmap uses `odom`.
 
-The repository includes Gazebo worlds used for sensor verification and obstacle avoidance testing.
+## Recorded Validation
 
-- **imu_world.sdf:** Initial robot and IMU simulation.
-- **test_world.world:** Camera and contact sensor testing with a static obstacle.
-- **obstacle_world.sdf:** Multi-obstacle environment used for navigation testing.
+The repository includes evidence for mapping, normal and incorrect-initial-pose localization, the complete TF tree, four sequential navigation goals, global/local plans and costmaps, and autonomous avoidance of an obstacle added after map creation. In a fresh live run on 14 December 2026, all four sequential goals completed successfully with zero recovery behaviors. The earlier navigation run and post-map obstacle-avoidance test are documented in Member 3's report. Figures and videos are under `test_results/final_project/`.
 
-Sensor and simulation tests were performed using Gazebo, ROS 2 topics, and RViz 2.
+The local costmap was also tested independently: a temporary obstacle appeared in the LiDAR/costmap view and its cells cleared after the obstacle was removed. See [`robot_simulation/README.md`](robot_simulation/README.md) for the focused simulation and costmap procedure.
 
-Recorded measurements, screenshots, and test reports are available in the [`test_results`](test_results/) directory.
+## Team Contributions
 
-## 10. Team Contributions
+| Member | Responsibility | Main contribution |
+|---|---|---|
+| Member 1 — Emine Ersöz (1306220033; [@erszemine](https://github.com/erszemine)) | Robot and system infrastructure | Robot interfaces and motion checks, final Gazebo world, robot limits/footprint, LiDAR-based local costmap configuration, and live integration verification. |
+| Member 2 — Esma Hacıhasanoğlu (1306230007; [@Esma-HHO](https://github.com/Esma-HHO)) | Mapping and localization | SLAM Toolbox mapping, saved map, AMCL configuration, and incorrect-initial-pose experiment. |
+| Member 3 — Huriser Ergün (1306220086; [@Hurisser](https://github.com/Hurisser)) | Planning and navigation | Nav2 planner/controller configuration, navigation launch/RViz setup, sequential goals, and new-obstacle avoidance test. |
 
-### Person 1 — Esma Hacıhasanoğlu ([@Esma-HHO](https://github.com/Esma-HHO))
-**Robot Design, Differential Drive, and IMU**
-
-- Designed the robot body and differential-drive system.
-- Integrated the IMU sensor.
-- Configured robot movement and odometry.
-- Prepared the initial imu world.
-- Recorded movement and IMU test results.
-
-### Person 2 — Huriser Ergün ([@Hurisser](https://github.com/Hurisser))
-**Camera, Contact Sensor, and Simulation Integration**
-
-- Integrated and tested the camera and front contact sensor.
-- Configured Gazebo–ROS 2 sensor bridges.
-- Prepared test world and an extended obstacle environment.
-- Updated simulation launch and RViz configurations.
-- Recorded camera measurements and test reports.
-
-### Person 3 — Emine Ersöz ([@erszemine](https://github.com/erszemine))
-**LiDAR and Obstacle Avoidance**
-
-- Integrated the 360-degree LiDAR sensor.
-- Configured LiDAR publishing and RViz visualization.
-- Developed the reactive obstacle avoidance algorithm.
-- Further developed the obstacle world for navigation testing.
-- Recorded LiDAR measurements and obstacle avoidance test results.
+Member-specific technical reports are in `report/`.
