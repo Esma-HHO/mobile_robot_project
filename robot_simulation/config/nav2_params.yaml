@@ -7,7 +7,7 @@ bt_navigator:
     filter_duration: 0.3
     default_server_timeout: 20
     default_cancel_timeout: 50
-    wait_for_service_timeout: 5000
+    wait_for_service_timeout: 10000
     introspection_mode: "disabled"
     navigators: ["navigate_to_pose", "navigate_through_poses"]
     navigate_to_pose:
@@ -374,7 +374,11 @@ global_costmap:
         scan:
           topic: /scan
           data_type: "LaserScan"
+          min_obstacle_height: 0.0
+          max_obstacle_height: 1.5   # LiDAR ~0.3 m'de; varsayilan 0.0 tum noktalari eliyordu
           marking: true
+          clearing: true
+          inf_is_valid: true
           clearing: true
           obstacle_min_range: 0.12
           obstacle_max_range: 4.0
