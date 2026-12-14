@@ -37,7 +37,14 @@ amcl:
     laser_likelihood_max_dist: 2.0
 
     # Başlangıç pozisyonu
-    set_initial_pose: false
+    # Robot her zaman haritanın orijininde doğuyor (Gazebo -4.8, 0 = map 0, 0).
+    # Otomatik başlangıç konumu: Nav2 açılışı map frame'ini beklerken takılmasın.
+    set_initial_pose: true
+    initial_pose:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      yaw: 0.0
 
     # Dönüşüm yayını
     tf_broadcast: true

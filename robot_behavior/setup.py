@@ -20,6 +20,7 @@ setup(
     entry_points={
         'console_scripts': [
             'obstacle_avoidance = robot_behavior.obstacle_avoidance:main',
+            'goal_sender = robot_behavior.goal_sender:main'
         ],
     },
 )

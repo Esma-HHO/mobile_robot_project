@@ -242,10 +242,14 @@
 
   <gazebo reference="caster_link">
     <material>Gazebo/DarkPink</material>
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
   </gazebo>
 
   <gazebo reference="front_caster_link">
     <material>Gazebo/DarkPink</material>
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
   </gazebo>
 
   <!-- ==================== DIFFERENTIAL DRIVE ==================== -->
