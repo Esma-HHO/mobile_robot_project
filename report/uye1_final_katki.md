@@ -1,15 +1,14 @@
-# Member 1 – Robot Platform and Local Costmap
+# Member 1 – Final World, Local Costmap, and Integration Verification
 
-## 1. Robot Platform and ROS Interfaces
+## 1. Final-System Interfaces and TF Integration
 
-The differential-drive robot developed for the midterm project was carried into the final Gazebo system. Its URDF/Xacro description, Gazebo drive plugin, and sensor definitions provide the interfaces required by mapping and navigation.
+This report covers Member 1's final-project contributions to the Gazebo world, local costmap, and integrated-system verification. The interfaces below are included as context for those final-project checks.
 
 | Interface | Type | Frame or role |
 |---|---|---|
 | `/scan` | `sensor_msgs/msg/LaserScan` | LiDAR measurements, `lidar_link` |
 | `/odom` | `nav_msgs/msg/Odometry` | Robot odometry, `odom` to `base_footprint` |
 | `/cmd_vel` | `geometry_msgs/msg/Twist` | Unstamped velocity command consumed by Gazebo DiffDrive |
-| `/imu/data` | `sensor_msgs/msg/Imu` | IMU measurements, `imu_link` |
 | `/clock` | `rosgraph_msgs/msg/Clock` | Gazebo simulation clock |
 
 The completed TF tree used by the final system is `map → odom → base_footprint → base_link → sensor frames`. AMCL publishes `map → odom` during localization, Gazebo DiffDrive publishes `odom → base_footprint`, and `robot_state_publisher` publishes the robot links and sensor transforms. The captured TF tree is shown in Figure 1.
@@ -19,27 +18,6 @@ The completed TF tree used by the final system is `map → odom → base_footpri
 ![Final TF tree](../test_results/final_project/tf_tree.png)
 
 The robot's simulation-time interfaces and motion were checked in Gazebo. A manual teleoperation run moved the robot through the final environment; `/odom` changed during motion. A recorded sample after the run reported approximately `x=7.95 m`, `y=-0.42 m`. This check verifies the simulated drive and odometry interfaces; autonomous navigation results are reported separately by Member 3.
-
-The robot-level checks also confirmed that the model, drive wheels, and caster supports spawn in Gazebo; a forward `/cmd_vel` command moved the robot and a zero-velocity command stopped it. The `/imu/data` stream provided orientation, angular velocity, and linear acceleration. During a commanded turn, `angular_velocity.z` was approximately `0.4706 rad/s`; while stopped it returned to approximately zero. At rest, `linear_acceleration.z` was approximately `9.8 m/s²`. The LiDAR display reported `Status: OK` on `/scan`; the recorded GUI session measured approximately `7.4 Hz` against the configured 10 Hz scan rate.
-
-**Robot model in Gazebo.**
-
-![Robot model in Gazebo](../test_results/robot_modeli.png)
-
-**Motion response recorded from the IMU.**
-
-![Linear acceleration when the robot starts moving](../test_results/linear_acceleration_x_start.png)
-![Linear acceleration when the robot stops](../test_results/linear_acceleration_stop.png)
-
-**IMU response during turning and at rest.**
-
-![Angular velocity during a turn](../test_results/angular_velocity_z_start.png)
-![Angular velocity at rest](../test_results/angular_velocity_z_stop.png)
-![Linear acceleration on the z axis at rest](../test_results/linear_acceleration_z.png)
-
-**LiDAR display on `/scan` in RViz.**
-
-![RViz LaserScan status OK](../test_results/lidar/rviz_laserscan_status_ok_00-34-12.png)
 
 ## 2. Final Gazebo World
 
@@ -132,4 +110,4 @@ A workspace build succeeded on the project laptop after installing the required 
 
 ## 7. Conclusion
 
-The final robot model and Gazebo environment expose the sensor, odometry, motion, and simulation-time interfaces used by the project. The final world supports manual traversal around the relocated crates, and the standalone local costmap detects and clears a temporary obstacle using `/scan`. The footprint, velocity limits, frames, and command type were aligned with the merged Nav2 configuration. Live integrated verification confirmed RViz/Gazebo operation and successful completion of all four sequential navigation goals without recovery. Mapping, localization, and post-map obstacle avoidance are documented in the corresponding team reports and recorded evidence.
+The integrated system exposes the odometry, motion, and simulation-time interfaces used by the project. The final world supports manual traversal around the relocated crates, and the standalone local costmap detects and clears a temporary obstacle using `/scan`. The footprint, velocity limits, frames, and command type were aligned with the merged Nav2 configuration. Live integrated verification confirmed RViz/Gazebo operation and successful completion of all four sequential navigation goals without recovery. Mapping, localization, and post-map obstacle avoidance are documented in the corresponding team reports and recorded evidence.
